@@ -42,7 +42,7 @@ The profiles, addresses and adapter names shown are examples.
 
 ## Install
 
-Run the **Download IPswitcher-Setup.exe** button above (it downloads only the
+Run the **Download IPSwitcher-Setup.exe** button above (it downloads only the
 installer from the latest release). `IPSwitcher-Setup.exe` is the complete
 installer - it embeds the app and sets up everything by itself; no other file
 is needed. Approve the administrator prompt once, then click **Install**.
