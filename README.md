@@ -9,7 +9,7 @@
 <p align="center">The main goal of IP Switcher is to make changing the IP address of a Windows network card simple: save your addresses as profiles and switch between them in one click from the tray.</p>
 
 <p align="center">
-  <a href="https://github.com/Th3MadKing/ip-switcher/releases/latest/download/Setup.exe"><img src="https://img.shields.io/badge/Download_Setup.exe-v1.0.0-0F6CBD?style=for-the-badge&logo=dotnet&logoColor=white" alt="Download Setup.exe v1.0.0"></a>
+  <a href="https://github.com/Th3MadKing/ip-switcher/releases/latest/download/IPSwitcher-Setup.exe"><img src="https://img.shields.io/badge/Download_IPSwitcher--Setup.exe-v1.0.0-0F6CBD?style=for-the-badge&logo=dotnet&logoColor=white" alt="Download IPSwitcher-Setup.exe v1.0.0"></a>
   <a href="https://github.com/Th3MadKing/ip-switcher/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-2EA44F?style=for-the-badge&logo=github&logoColor=white" alt="Release v1.0.0"></a>
   <img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge&logo=apache&logoColor=white" alt="License: Apache 2.0">
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License: MIT">
@@ -42,14 +42,15 @@ The profiles, addresses and adapter names shown are examples.
 
 ## Install
 
-Run the **Download Setup.exe** button above (it downloads only the installer
-from the latest release). `Setup.exe` is the complete installer - it embeds
-the app and sets up everything by itself; no other file is needed. Approve the
-administrator prompt once, then click **Install**.
+Run the **Download IPswitcher-Setup.exe** button above (it downloads only the
+installer from the latest release). `IPSwitcher-Setup.exe` is the complete
+installer - it embeds the app and sets up everything by itself; no other file
+is needed. Approve the administrator prompt once, then click **Install**.
 
-A zip (`IPSwitcher-1.0.0.zip`: Setup.exe + README.txt) and the release notes
-are on the [releases page](../../releases/latest). Do not use GitHub's "Source
-code" archives: they contain only the source, not the installer.
+A zip (`IPSwitcher-1.0.0.zip`: IPSwitcher-Setup.exe + README.txt) and the
+release notes are on the [releases page](../../releases/latest). Do not use
+GitHub's "Source code" archives: they contain only the source, not the
+installer.
 
 The installer copies the app to `C:\Program Files\IP Switcher`, adds a Start
 menu shortcut, registers an uninstall entry in Windows Settings and creates a
@@ -58,7 +59,7 @@ administrator rights. The task also runs on battery.
 
 ### Windows SmartScreen and antivirus
 
-`Setup.exe` is not code-signed, so Windows will warn on first download:
+`IPSwitcher-Setup.exe` is not code-signed, so Windows will warn on first download:
 
 - **SmartScreen**: "Windows protected your PC" - click **More info**, then
   **Run anyway**. Alternatively right-click the downloaded file, open
@@ -94,7 +95,7 @@ administrator rights. The task also runs on battery.
 Windows Settings > Apps > Installed apps > **IP Switcher** > Uninstall, or run:
 
 ```
-"C:\Program Files\IP Switcher\Setup.exe" /uninstall
+"C:\Program Files\IP Switcher\IPSwitcher-Setup.exe" /uninstall
 ```
 
 Your profiles in `%APPDATA%\IPSwitcher` are kept; delete that folder to remove
@@ -112,7 +113,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build-setup.ps1
 Outputs:
 
 - `bin\IpSwitcher_build.exe` - the application
-- `dist\Setup.exe` - the installer with the application embedded
+- `dist\IPSwitcher-Setup.exe` - the installer with the application embedded
 
 `powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1` builds the
 application alone (`bin\IPSwitcher.exe`). `make-icon.ps1` regenerates

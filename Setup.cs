@@ -14,7 +14,7 @@ namespace IpSwitcherSetup
         static readonly string InstallDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "IP Switcher");
         static readonly string AppExe = Path.Combine(InstallDir, "IPSwitcher.exe");
-        static readonly string SetupExe = Path.Combine(InstallDir, "Setup.exe");
+        static readonly string SetupExe = Path.Combine(InstallDir, "IPSwitcher-Setup.exe");
         static readonly string LinkPath = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.CommonStartMenu), @"Programs\IP Switcher.lnk");
         const string TaskName = "IP Switcher";
@@ -217,9 +217,9 @@ namespace IpSwitcherSetup
             RemoveInstallDirLater();
         }
 
-        // The uninstaller runs from this folder, so Setup.exe stays locked while its
+        // The uninstaller runs from this folder, so its own file stays locked while its
         // window is open. Retry instead of failing once: rmdir succeeds as soon as the
-        // user closes Setup.
+        // user closes it.
         static void RemoveInstallDirLater()
         {
             // A batch file instead of "cmd /c for ...": the one-line loop form is easy to

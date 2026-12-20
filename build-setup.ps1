@@ -9,7 +9,7 @@ New-Item -ItemType Directory -Force -Path $bin, $dist | Out-Null
 
 & (Join-Path $here 'build.ps1') -Out 'IpSwitcher_build.exe'
 
-$out = if ($Preview) { 'Setup_preview.exe' } else { 'Setup.exe' }
+$out = if ($Preview) { 'Setup_preview.exe' } else { 'IPSwitcher-Setup.exe' }
 $manifest = if ($Preview) { 'app.manifest' } else { 'setup.manifest' }
 
 $arguments = @(
