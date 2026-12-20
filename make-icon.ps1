@@ -23,10 +23,17 @@ function New-IconBitmap([int]$size) {
     $g.Clear([System.Drawing.Color]::Transparent)
     $g.ScaleTransform(($size / 64.0), ($size / 64.0))
 
-    # Thin lines mush together when rasterised small: below 32 px the jack is drawn as
-    # filled shapes instead of strokes, so the silhouette survives.
-    $stroke = 3.0
-    if ($size -le 32) { $stroke = 3.6 }
+    # Everything sits on a 64 x 64 grid, centred on (32, 32).
+    #   body outline   12..52 (40 x 40, corner radius 6), stroke 3 -> inner edge 13.5..50.5
+    #   opening outline 21..43 (22 x 22), stroke 3 -> outer edge 19.5..44.5, inner 22.5..41.5
+    #   shoulder at y = 33: wide contact section 9 high (22.5..31.5), neck 7 high (34.5..41.5)
+    #   clear space between body and opening: 6 units on all four sides
+    #   contacts: 8 x 1.25 wide, 1.0 gaps and 1.0 side margins: 8*1.25 + 7*1.0 + 2*1.0 = 19
+    # Below 32 px the jack is drawn as filled shapes instead of strokes so the
+    # silhouette survives.
+    # GDI+ also has int overloads (DrawLine, FillEllipse, FillRectangle) that PowerShell
+    # picks for double arguments and rounds to whole units; GDI+ coordinates are [single].
+    $stroke = [single]3.0
 
     $tile = New-RoundedPath 4 4 56 56 14
     $grad = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
@@ -39,62 +46,68 @@ function New-IconBitmap([int]$size) {
     $line.LineJoin = [System.Drawing.Drawing2D.LineJoin]::Round
 
     $cavityPoints = [System.Drawing.PointF[]]@(
-        (New-Object System.Drawing.PointF 21, 18),
-        (New-Object System.Drawing.PointF 43, 18),
-        (New-Object System.Drawing.PointF 43, 29),
-        (New-Object System.Drawing.PointF 38, 29),
-        (New-Object System.Drawing.PointF 38, 37),
-        (New-Object System.Drawing.PointF 26, 37),
-        (New-Object System.Drawing.PointF 26, 29),
-        (New-Object System.Drawing.PointF 21, 29))
+        (New-Object System.Drawing.PointF 21, 21),
+        (New-Object System.Drawing.PointF 43, 21),
+        (New-Object System.Drawing.PointF 43, 33),
+        (New-Object System.Drawing.PointF 38, 33),
+        (New-Object System.Drawing.PointF 38, 43),
+        (New-Object System.Drawing.PointF 26, 43),
+        (New-Object System.Drawing.PointF 26, 33),
+        (New-Object System.Drawing.PointF 21, 33))
 
-    # At 16 px the gold contacts read as a floppy shutter, so they are dropped there.
+    # At 16 px the opening is widened a little so the keyhole silhouette survives.
     if ($size -le 16) {
         $scaled = @()
         foreach ($p in $cavityPoints) {
-            $scaled += New-Object System.Drawing.PointF (32 + ($p.X - 32) * 1.15), (27.5 + ($p.Y - 27.5) * 1.10)
+            $scaled += New-Object System.Drawing.PointF ([single](32 + ($p.X - 32) * 1.12)), ([single](32 + ($p.Y - 32) * 1.12))
         }
         $cavityPoints = [System.Drawing.PointF[]]$scaled
     }
 
     if ($size -le 32) {
         $face = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#CDD5DF'))
-        $g.FillPath($face, (New-RoundedPath 12 9 40 46 4))
+        $g.FillPath($face, (New-RoundedPath 12 12 40 40 6))
         $face.Dispose()
         $hole = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#10141A'))
         $g.FillPolygon($hole, $cavityPoints)
         $hole.Dispose()
     } else {
-        $g.DrawPath($line, (New-RoundedPath 12 9 40 46 4))
+        $g.DrawPath($line, (New-RoundedPath 12 12 40 40 6))
         $cavity = New-Object System.Drawing.Drawing2D.GraphicsPath
         $cavity.AddPolygon($cavityPoints)
         $g.DrawPath($line, $cavity)
         $cavity.Dispose()
     }
 
-    $goldBrush = New-Object System.Drawing.SolidBrush ([System.Drawing.ColorTranslator]::FromHtml('#F0C052'))
+    $goldColor = [System.Drawing.ColorTranslator]::FromHtml('#F0C052')
     if ($size -le 16) {
         # no contacts at this size; the keyed opening carries the shape
-    } elseif ($size -le 24) {
-        $g.FillRectangle($goldBrush, 22.0, 20.5, 20.0, 4.4)
+    } elseif ($size -le 32) {
+        # one clean bar at tray/list sizes: eight 1.25-unit contacts would blur together
+        $goldBrush = New-Object System.Drawing.SolidBrush $goldColor
+        $g.FillRectangle($goldBrush, [single]22.5, [single]22.5, [single]19.0, [single]4.25)
+        $goldBrush.Dispose()
     } else {
-        $gold = New-Object System.Drawing.Pen ([System.Drawing.ColorTranslator]::FromHtml('#F0C052')), 1.8
+        $gold = New-Object System.Drawing.Pen $goldColor, ([single]1.25)
         $gold.StartCap = [System.Drawing.Drawing2D.LineCap]::Round
         $gold.EndCap = [System.Drawing.Drawing2D.LineCap]::Round
-        foreach ($x in 22.1, 24.9, 27.7, 30.5, 33.3, 36.1, 38.9, 41.7) {
-            $g.DrawLine($gold, $x, 20, $x, 24)
+        # centres 24.125 + 2.25 * i (i = 0..7) -> 24.125 .. 39.875, symmetric about 32;
+        # round caps of radius 0.625: top 22.3 (0.2 into the top wall), bottom 26.75
+        for ($i = 0; $i -lt 8; $i++) {
+            $x = [single](24.125 + 2.25 * $i)
+            $g.DrawLine($gold, $x, [single]22.925, $x, [single]26.125)
         }
         $gold.Dispose()
     }
 
     if ($size -gt 16) {
         $led = New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 88, 214, 141))
-        $r = if ($size -le 32) { 2.6 } else { 2.2 }
-        $g.FillEllipse($led, 46 - $r, 15 - $r, $r * 2, $r * 2)
+        # top-right pocket: 1.0 clear of the body corner arc and the opening corner
+        $r = if ($size -le 32) { [single]2.4 } else { [single]2.0 }
+        $g.FillEllipse($led, [single](45.9 - $r), [single](16.5 - $r), [single]($r * 2), [single]($r * 2))
         $led.Dispose()
     }
 
-    $goldBrush.Dispose()
     $line.Dispose()
     $grad.Dispose()
     $g.Dispose()
