@@ -4,6 +4,8 @@ A small Windows tray utility for switching a network card between saved IPv4
 configurations - for example a static IP on a machine network and DHCP on a
 home network.
 
+[![Download Setup.exe](https://img.shields.io/badge/Download_Setup.exe-v1.0.0-0F6CBD?style=for-the-badge&logo=windows11&logoColor=white)](https://github.com/Th3MadKing/ip-switcher/releases/latest/download/Setup.exe)
+
 ## Features
 
 - Profiles in the tray menu: click the tray icon, click a profile, done.
@@ -18,12 +20,14 @@ home network.
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download
-   `IPSwitcher-1.0.0.zip` (or `Setup.exe` directly) from the **Assets**
-   section. Do not use GitHub's "Source code" archives: they contain only the
-   source, not the installer.
-2. Unzip, run `Setup.exe` and approve the administrator prompt once, then
-   click **Install**.
+Run the **Download Setup.exe** button above (it downloads only the installer
+from the latest release). `Setup.exe` is the complete installer - it embeds
+the app and sets up everything by itself; no other file is needed. Approve the
+administrator prompt once, then click **Install**.
+
+A zip (`IPSwitcher-1.0.0.zip`: Setup.exe + README.txt) and the release notes
+are on the [releases page](../../releases/latest). Do not use GitHub's "Source
+code" archives: they contain only the source, not the installer.
 
 The installer copies the app to `C:\Program Files\IP Switcher`, adds a Start
 menu shortcut, registers an uninstall entry in Windows Settings and creates a
