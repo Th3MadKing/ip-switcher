@@ -9,10 +9,10 @@
 <p align="center">The main goal of IP Switcher is to make changing the IP address of a Windows network card simple: save your addresses as profiles and switch between them in one click from the tray.</p>
 
 <p align="center">
-  <a href="https://github.com/Th3MadKing/ip-switcher/releases/latest/download/Setup.exe"><img src="https://img.shields.io/badge/Download_Setup.exe-v1.0.0-0F6CBD?style=for-the-badge&logo=windows11&logoColor=white" alt="Download Setup.exe v1.0.0"></a>
+  <a href="https://github.com/Th3MadKing/ip-switcher/releases/latest/download/Setup.exe"><img src="https://img.shields.io/badge/Download_Setup.exe-v1.0.0-0F6CBD?style=for-the-badge&logo=dotnet&logoColor=white" alt="Download Setup.exe v1.0.0"></a>
   <a href="https://github.com/Th3MadKing/ip-switcher/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-2EA44F?style=for-the-badge&logo=github&logoColor=white" alt="Release v1.0.0"></a>
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="License: MIT">
-  <img src="https://img.shields.io/badge/Windows_10%2F11-.NET_4.8-5C2D91?style=for-the-badge&logo=dotnet&logoColor=white" alt="Windows 10/11, .NET Framework 4.8">
+  <img src="https://img.shields.io/badge/Windows_10%2F11-.NET_4.8-5C2D91?style=for-the-badge" alt="Windows 10/11, .NET Framework 4.8">
 </p>
 
 ## Features
