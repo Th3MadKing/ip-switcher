@@ -18,8 +18,12 @@ home network.
 
 ## Install
 
-1. Download `Setup.exe` from the [latest release](../../releases/latest).
-2. Run it and approve the administrator prompt once, then click **Install**.
+1. Open the [latest release](../../releases/latest) and download
+   `IPSwitcher-1.0.0.zip` (or `Setup.exe` directly) from the **Assets**
+   section. Do not use GitHub's "Source code" archives: they contain only the
+   source, not the installer.
+2. Unzip, run `Setup.exe` and approve the administrator prompt once, then
+   click **Install**.
 
 The installer copies the app to `C:\Program Files\IP Switcher`, adds a Start
 menu shortcut, registers an uninstall entry in Windows Settings and creates a
