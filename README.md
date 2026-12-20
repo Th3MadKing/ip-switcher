@@ -27,6 +27,18 @@
 - One tray icon, one running instance; launching it again brings the window back.
 - Profiles are stored per user in `%APPDATA%\IPSwitcher\profiles.json`.
 
+## Screenshots
+
+The profiles, addresses and adapter names shown are examples.
+
+| Main window - saved profiles in a dropdown | New profile - example values |
+| :---: | :---: |
+| ![Main window with an example static profile](assets/screenshots/main-window.png) | ![Creating a new profile with example values](assets/screenshots/new-profile.png) |
+
+| Tray menu - one click switches profile | Dark theme - DHCP profile |
+| :---: | :---: |
+| ![Tray menu listing example profiles](assets/screenshots/tray-menu.png) | ![Dark theme with the DHCP profile selected](assets/screenshots/main-window-dark.png) |
+
 ## Install
 
 Run the **Download Setup.exe** button above (it downloads only the installer
@@ -117,6 +129,7 @@ No SDK or installer framework is needed.
 | `app.manifest`, `setup.manifest` | DPI awareness; the installer requires administrator |
 | `build.ps1`, `build-setup.ps1`, `make-icon.ps1` | Build scripts |
 | `assets/` | App icon PNGs (16-256 px) for the README, rendered by `make-icon.ps1` |
+| `assets/screenshots/` | README screenshots (example data) |
 
 ## License
 
