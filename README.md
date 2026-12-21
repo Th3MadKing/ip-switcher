@@ -141,7 +141,12 @@ application alone (`bin\IPSwitcher.exe`). `make-icon.ps1` regenerates
 No SDK or installer framework is needed.
 
 Release builds are produced by `.github/workflows/release.yml`, which signs
-both executables through SignPath. Local builds are unsigned.
+both executables through SignPath. Local builds are unsigned. The workflow
+reads the organization ID and the project, policy and artifact-configuration
+slugs from repository variables (`SIGNPATH_ORGANIZATION_ID`, `SIGNPATH_PROJECT_SLUG`,
+`SIGNPATH_SIGNING_POLICY_SLUG`, `SIGNPATH_ARTIFACT_CONFIGURATION_SLUG`) and
+the API token from the `SIGNPATH_API_TOKEN` secret; the artifact
+configuration is `.signpath/artifact-configuration.xml`.
 
 ## Project layout
 
