@@ -1,4 +1,4 @@
-param([switch]$Preview)
+param([switch]$Preview, [switch]$NoBuild)
 $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $fw = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
@@ -7,7 +7,11 @@ $bin = Join-Path $here 'bin'
 $dist = Join-Path $here 'dist'
 New-Item -ItemType Directory -Force -Path $bin, $dist | Out-Null
 
-& (Join-Path $here 'build.ps1') -Out 'IpSwitcher_build.exe'
+if ($NoBuild) {
+    if (-not (Test-Path "$bin\IpSwitcher_build.exe")) { throw "bin\IpSwitcher_build.exe is missing; drop -NoBuild" }
+} else {
+    & (Join-Path $here 'build.ps1') -Out 'IpSwitcher_build.exe'
+}
 
 $out = if ($Preview) { 'Setup_preview.exe' } else { 'IPSwitcher-Setup.exe' }
 $manifest = if ($Preview) { 'app.manifest' } else { 'setup.manifest' }
@@ -22,7 +26,8 @@ $arguments = @(
     "/r:$(Join-Path $fw 'System.Core.dll')",
     "/r:$(Join-Path $fw 'System.Windows.Forms.dll')",
     "/r:$(Join-Path $fw 'System.Drawing.dll')",
-    (Join-Path $here 'Setup.cs')
+    (Join-Path $here 'Setup.cs'),
+    (Join-Path $here 'AssemblyInfo.cs')
 )
 
 & $csc @arguments

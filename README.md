@@ -57,20 +57,40 @@ menu shortcut, registers an uninstall entry in Windows Settings and creates a
 scheduled task named `IP Switcher` that starts the app at logon with
 administrator rights. The task also runs on battery.
 
-### Windows SmartScreen and antivirus
+### Windows SmartScreen and code signing
 
-`IPSwitcher-Setup.exe` is not code-signed, so Windows will warn on first download:
+Release builds are code-signed: the certificate is provided by
+[SignPath Foundation](https://signpath.org), so Windows shows **SignPath
+Foundation** as the publisher. `v1.0.0` was published before signing was set
+up, so it is still unsigned; the next release is signed.
 
-- **SmartScreen**: "Windows protected your PC" - click **More info**, then
-  **Run anyway**. Alternatively right-click the downloaded file, open
-  Properties and tick **Unblock** before running it.
-- **UAC** shows "Unknown publisher".
-- Some antivirus engines flag unsigned .NET installers that create an elevated
-  startup task as a generic false positive (for example
+- **SmartScreen**: a new signing identity can still show "Windows protected
+  your PC" until it builds reputation. If it does, click **More info**, then
+  **Run anyway**, or right-click the downloaded file, open Properties and tick
+  **Unblock** before running it.
+- **UAC**: the prompt remains because the installer needs administrator
+  rights, but it shows **SignPath Foundation** as the verified publisher.
+- Some antivirus engines flag .NET installers that create an elevated startup
+  task as a generic false positive (for example
   `Trojan:Win32/Wacatac.B!ml`). The app only changes IPv4 settings through
   `netsh` and stores its profiles in `%APPDATA%\IPSwitcher`. Each release
   lists the SHA-256 of its files so you can verify the download, or you can
   build it yourself (see below).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io),
+certificate by [SignPath Foundation](https://signpath.org).
+
+- Committers and reviewers: [Th3MadKing](https://github.com/Th3MadKing)
+- Approvers: [Th3MadKing](https://github.com/Th3MadKing)
+
+Every release is built by the [release workflow](.github/workflows/release.yml)
+on GitHub-hosted runners; each signing request is approved manually.
+
+Privacy: this program does not transfer any information to other networked
+systems. It only changes local IPv4 settings and stores profiles in
+`%APPDATA%\IPSwitcher` on the same computer.
 
 ## Usage
 
@@ -120,6 +140,9 @@ application alone (`bin\IPSwitcher.exe`). `make-icon.ps1` regenerates
 `app.ico`; the build scripts call it automatically when the icon is missing.
 No SDK or installer framework is needed.
 
+Release builds are produced by `.github/workflows/release.yml`, which signs
+both executables through SignPath. Local builds are unsigned.
+
 ## Project layout
 
 | File | Purpose |
@@ -128,8 +151,12 @@ No SDK or installer framework is needed.
 | `AppUi.cs` | WPF window, tray icon and menu, theme |
 | `Ui.xaml` | Window layout and styles (embedded as a resource) |
 | `Setup.cs` | Installer / uninstaller window (WinForms) |
+| `AssemblyInfo.cs` | Product name and version metadata (enforced by SignPath) |
 | `app.manifest`, `setup.manifest` | DPI awareness; the installer requires administrator |
 | `build.ps1`, `build-setup.ps1`, `make-icon.ps1` | Build scripts |
+| `.github/workflows/release.yml` | CI build, SignPath signing, release publishing |
+| `.signpath/artifact-configuration.xml` | SignPath artifact configuration |
+| `INSTALL.txt` | Readme included in the release zip |
 | `assets/` | App icon PNGs (16-256 px) for the README, rendered by `make-icon.ps1` |
 | `assets/screenshots/` | README screenshots (example data) |
 

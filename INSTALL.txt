@@ -1,0 +1,36 @@
+IP Switcher
+===========
+
+Install
+-------
+Double-click  IPSwitcher-Setup.exe
+
+Windows asks for administrator rights once. The app is installed in
+C:\Program Files\IP Switcher and starts with Windows, already elevated, so
+there is no prompt at logon. Its icon sits in the notification area (tray),
+next to the clock.
+
+Uninstall
+---------
+Windows Settings > Apps > Installed apps > IP Switcher > Uninstall,
+or run:  "C:\Program Files\IP Switcher\IPSwitcher-Setup.exe" /uninstall
+
+Your saved profiles are kept (they live in %APPDATA%\IPSwitcher).
+
+Use it
+------
+Click the tray icon: every profile is listed, one click applies it.
+"Manage / new profile..." opens the window.
+
+Window
+------
+Network card   the card the app configures (saved between runs)
+Profile        pick one, or "+ New profile..." to create one
+IP address     four boxes; digits only, dots are fixed
+Subnet mask    fills 255.255.255.0 when you leave a complete IP and the
+               mask is empty; it never overwrites a saved mask
+Gateway, DNS   optional
+Save           stores the values in the profile
+Apply          writes them to Windows and into the profile
+Delete profile removes it after a confirmation
+DHCP profile   tick "Obtain an IP address automatically"; fields grey out

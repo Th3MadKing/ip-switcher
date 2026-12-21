@@ -34,6 +34,7 @@ $arguments = @(
 foreach ($ref in $refs) { $arguments += "/r:$ref" }
 $arguments += (Join-Path $here 'Program.cs')
 $arguments += (Join-Path $here 'AppUi.cs')
+$arguments += (Join-Path $here 'AssemblyInfo.cs')
 
 & $csc @arguments
 if ($LASTEXITCODE -ne 0) { throw "Build failed with exit code $LASTEXITCODE" }

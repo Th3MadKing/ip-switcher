@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Upload this file in SignPath.io as the artifact configuration for the
+     IP Switcher project. It signs one executable per request and enforces
+     the PE metadata set in AssemblyInfo.cs. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" default-value="1.0.0.0" />
+  </parameters>
+  <pe-file
+      product-name="IP Switcher"
+      product-version="${version}"
+      file-version="${version}"
+      company-name="IP Switcher"
+      copyright="Copyright (c) 2026 IP Switcher contributors">
+    <authenticode-sign/>
+  </pe-file>
+</artifact-configuration>
