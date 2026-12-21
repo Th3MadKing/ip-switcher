@@ -30,15 +30,15 @@
 
 ## Screenshots
 
-The profiles, addresses and adapter names shown are examples.
+The profiles, addresses, adapter names and taskbar shown are examples.
 
 | Main window - saved profiles in a dropdown | New profile - example values |
 | :---: | :---: |
 | ![Main window with an example static profile](assets/screenshots/main-window.png) | ![Creating a new profile with example values](assets/screenshots/new-profile.png) |
 
-| Tray menu - one click switches profile | Dark theme - DHCP profile |
+| System tray menu - one click switches profile | Dark theme - DHCP profile |
 | :---: | :---: |
-| ![Tray menu listing example profiles](assets/screenshots/tray-menu.png) | ![Dark theme with the DHCP profile selected](assets/screenshots/main-window-dark.png) |
+| ![Tray menu open from the IP Switcher icon in the Windows taskbar](assets/screenshots/tray-menu.png) | ![Dark theme with the DHCP profile selected](assets/screenshots/main-window-dark.png) |
 
 ## Install
 
