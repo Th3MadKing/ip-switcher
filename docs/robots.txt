@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://th3madking.github.io/ip-switcher/sitemap.xml

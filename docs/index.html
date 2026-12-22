@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>IP Switcher - Change IPv4 in Windows from the system tray</title>
+  <meta name="description" content="Switch a Windows network card between saved static IP and DHCP profiles in one click from the system tray. Free, open-source IPv4 changer for Windows 10 and 11.">
+  <meta name="author" content="IP Switcher contributors">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://th3madking.github.io/ip-switcher/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="IP Switcher">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="IP Switcher - Switch IPv4 in one click">
+  <meta property="og:description" content="Free Windows tray app that switches a network card between saved static IP and DHCP profiles in one click.">
+  <meta property="og:url" content="https://th3madking.github.io/ip-switcher/">
+  <meta property="og:image" content="https://th3madking.github.io/ip-switcher/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IP Switcher: switch IPv4 in one click on Windows">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IP Switcher - Switch IPv4 in one click">
+  <meta name="twitter:description" content="Free Windows tray app that switches a network card between saved static IP and DHCP profiles in one click.">
+  <meta name="twitter:image" content="https://th3madking.github.io/ip-switcher/assets/og-image.png">
+  <meta name="twitter:image:alt" content="IP Switcher: switch IPv4 in one click on Windows">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icon-16.png">
+  <link rel="apple-touch-icon" href="assets/icon-128.png">
+
+  <!-- Fonts (self-hosted) -->
+  <link rel="preload" href="assets/fonts/stack-sans-headline-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/stack-sans-text-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+
+  <!--
+    Search Console verification: paste the Google or Bing verification meta tag here once
+    you have the code from Search Console / Bing Webmaster Tools, then redeploy.
+
+    When the first signed release ships, update the version text in the hero and CTA,
+    the "Is the installer code-signed?" FAQ answer (visible and in the JSON-LD below),
+    the SoftwareApplication softwareVersion, and sitemap.xml lastmod.
+  -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://th3madking.github.io/ip-switcher/#website",
+        "url": "https://th3madking.github.io/ip-switcher/",
+        "name": "IP Switcher",
+        "description": "Free Windows tray app that switches a network card between saved static IP and DHCP profiles in one click.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://th3madking.github.io/ip-switcher/#app",
+        "name": "IP Switcher",
+        "description": "Windows tray app that saves IPv4 settings as profiles and applies a static IP or DHCP profile to a network card in one click.",
+        "url": "https://th3madking.github.io/ip-switcher/",
+        "downloadUrl": "https://github.com/Th3MadKing/ip-switcher/releases/latest",
+        "installUrl": "https://github.com/Th3MadKing/ip-switcher/releases/latest/download/IPSwitcher-Setup.exe",
+        "softwareVersion": "1.0.0",
+        "applicationCategory": "UtilitiesApplication",
+        "applicationSubCategory": "Network utility",
+        "operatingSystem": "Windows 10, Windows 11",
+        "softwareRequirements": "Windows 10 or Windows 11 with .NET Framework 4.8",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "license": [
+          "https://github.com/Th3MadKing/ip-switcher/blob/main/LICENSE-MIT",
+          "https://github.com/Th3MadKing/ip-switcher/blob/main/LICENSE-APACHE"
+        ],
+        "image": "https://th3madking.github.io/ip-switcher/assets/og-image.png",
+        "screenshot": [
+          "https://th3madking.github.io/ip-switcher/assets/screenshots/main-window.png",
+          "https://th3madking.github.io/ip-switcher/assets/screenshots/new-profile.png",
+          "https://th3madking.github.io/ip-switcher/assets/screenshots/tray-menu.png",
+          "https://th3madking.github.io/ip-switcher/assets/screenshots/main-window-dark.png"
+        ],
+        "author": {
+          "@type": "Organization",
+          "name": "IP Switcher contributors",
+          "url": "https://github.com/Th3MadKing/ip-switcher"
+        },
+        "codeRepository": "https://github.com/Th3MadKing/ip-switcher",
+        "programmingLanguage": "C#",
+        "featureList": [
+          "Save IPv4 addresses, subnet masks, gateways and DNS as named profiles",
+          "Switch profiles from the Windows system tray in one click",
+          "Four octet boxes for IP address entry",
+          "DHCP profile (obtain an IP address automatically)",
+          "Light and dark theme",
+          "Starts with Windows already elevated",
+          "Profiles stored locally in %APPDATA%\\IPSwitcher\\profiles.json"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://th3madking.github.io/ip-switcher/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does IP Switcher do?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It saves IPv4 settings as named profiles and applies one to a Windows network card in a click from the system tray. A profile holds the IP address, subnet mask, optional gateway and DNS, or selects DHCP."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Windows versions are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Windows 10 and Windows 11. It uses the .NET Framework 4.8 that ships with Windows, so there is no runtime or SDK to install."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it start with Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The installer registers a scheduled task named IP Switcher that starts the app elevated at logon, including on battery, so there is no UAC prompt at sign-in or when you open the app."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are my profiles stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In %APPDATA%\\IPSwitcher\\profiles.json for the current user. The app sends nothing over the network, and profiles are kept when you uninstall. Delete that folder to remove them."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the gateway and DNS be empty?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. A static profile needs only an IP address and subnet mask. An empty gateway or DNS field means none. Tick Obtain an IP address automatically to make a DHCP profile."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is IP Switcher free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The installer and the full source code are free, dual-licensed under MIT and Apache-2.0. There is no account, no telemetry and no paid edition."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the installer code-signed?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Release builds are signed through SignPath Foundation, so UAC shows SignPath Foundation as the publisher. Version 1.0.0 was published before signing was set up and is unsigned; the next release is signed."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does SmartScreen or antivirus warn about the installer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unsigned .NET installers that create an elevated startup task often trigger generic warnings. SmartScreen may warn until the signing certificate builds reputation. You can compare the SHA-256 on the releases page or build the installer yourself with build-setup.ps1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I uninstall IP Switcher?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open Windows Settings, then Apps, then Installed apps, select IP Switcher and choose Uninstall. Or run the installer with /uninstall. Your profiles in %APPDATA%\\IPSwitcher are kept."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="IP Switcher, back to top">
+      <img src="assets/icon-48.png" width="36" height="36" alt="">
+      <span>IP Switcher</span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="nav-link" href="#features">Features</a>
+      <a class="nav-link" href="#how">How it works</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+      <a class="btn btn-primary btn-small" href="https://github.com/Th3MadKing/ip-switcher/releases/latest/download/IPSwitcher-Setup.exe">Download</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Switch IPv4<br>in one click</h1>
+        <p class="hero-lead">A Windows tray app that saves IPv4 addresses, masks, gateways and DNS as profiles and applies one to a network card in a click.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/Th3MadKing/ip-switcher/releases/latest/download/IPSwitcher-Setup.exe">Download installer</a>
+          <span class="hero-meta">Version 1.0.0 for Windows 10 and 11. Free and open source.</span>
+        </div>
+      </div>
+      <div class="hero-motif" aria-hidden="true">
+        <!-- The RJ45 port silhouette from the app icon, enlarged and cropped by the viewport. -->
+        <svg viewBox="0 0 600 760" role="presentation" focusable="false">
+          <path fill="#1a4be0" d="M48 0H552q48 0 48 48V372q0 48-48 48H468V700q0 60-60 60H192q-60 0-60-60V420H48q-48 0-48-48V48Q0 0 48 0Z"/>
+          <g fill="#ffffff">
+            <rect x="147" y="72" width="26" height="96" rx="10"/>
+            <rect x="187" y="72" width="26" height="96" rx="10"/>
+            <rect x="227" y="72" width="26" height="96" rx="10"/>
+            <rect x="267" y="72" width="26" height="96" rx="10"/>
+            <rect x="307" y="72" width="26" height="96" rx="10"/>
+            <rect x="347" y="72" width="26" height="96" rx="10"/>
+            <rect x="387" y="72" width="26" height="96" rx="10"/>
+            <rect x="427" y="72" width="26" height="96" rx="10"/>
+          </g>
+          <circle class="led" cx="532" cy="66" r="22" fill="#2fd07a"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Features: statements with switches -->
+    <section class="features" id="features" aria-labelledby="features-title">
+      <h2 id="features-title" class="sr-only">Features</h2>
+
+      <div class="band" data-on="true" style="--band:#1a4be0">
+        <div class="band-copy" data-reveal>
+          <p class="band-sentence">Switch profiles from the tray.</p>
+          <p class="band-note">One click applies the saved IP address, subnet mask, gateway and DNS to the selected network card.</p>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Switch profiles from the tray" data-reveal><span class="switch-knob"></span></button>
+      </div>
+
+      <div class="band" data-on="true" style="--band:#111111">
+        <div class="band-copy" data-reveal style="--d:80ms">
+          <p class="band-sentence">Type IP addresses in four boxes.</p>
+          <p class="band-note">No dots to type: 192.0.2.20 goes into four octet boxes, and an empty mask fills in 255.255.255.0.</p>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Type IP addresses in four boxes" data-reveal style="--d:80ms"><span class="switch-knob"></span></button>
+      </div>
+
+      <div class="band" data-on="false">
+        <div class="band-copy" data-reveal>
+          <p class="band-sentence">Start with Windows, already elevated.</p>
+          <p class="band-note">No UAC prompt at logon. The scheduled task also runs on battery, and the installer needs administrator rights only once.</p>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Start with Windows, already elevated" data-reveal><span class="switch-knob"></span></button>
+      </div>
+
+      <div class="band" data-on="false">
+        <div class="band-copy" data-reveal>
+          <p class="band-sentence">Leave gateway and DNS empty.</p>
+          <p class="band-note">An empty field means none. A static profile needs only an IP address and a subnet mask.</p>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Leave gateway and DNS empty" data-reveal><span class="switch-knob"></span></button>
+      </div>
+
+      <div class="band" data-on="false">
+        <div class="band-copy" data-reveal>
+          <p class="band-sentence">Pick a light or dark theme.</p>
+          <p class="band-note">One sun or moon button in the title bar switches the whole window, and the choice is remembered.</p>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Pick a light or dark theme" data-reveal><span class="switch-knob"></span></button>
+      </div>
+    </section>
+
+    <!-- Showcase: one control, blown up (live profile switcher demo) -->
+    <section class="showcase" id="demo" aria-labelledby="demo-title">
+      <div class="showcase-copy">
+        <h2 id="demo-title" data-reveal>Static mode</h2>
+        <p id="demo-note" data-reveal style="--d:80ms" aria-live="polite">Office desk: 192.0.2.20, mask 255.255.255.0, gateway 192.0.2.1, DNS 1.1.1.1.</p>
+      </div>
+
+      <div class="profile-panel" data-ui data-reveal style="--d:160ms" role="group" aria-label="Example profile switcher">
+        <div class="pp-head">
+          <span class="pp-label">Profile</span>
+          <span class="pp-value" id="pp-value">Office desk</span>
+        </div>
+        <div class="pp-list">
+          <button class="pp-item is-active" type="button" aria-pressed="true" data-mode="static" data-name="Office desk" data-note="Office desk: 192.0.2.20, mask 255.255.255.0, gateway 192.0.2.1, DNS 1.1.1.1.">
+            <span class="pp-name">Office desk</span>
+            <span class="pp-addr">192.0.2.20</span>
+          </button>
+          <button class="pp-item" type="button" aria-pressed="false" data-mode="static" data-name="Test bench" data-note="Test bench: 198.51.100.42, mask 255.255.255.0, gateway 198.51.100.1, DNS 9.9.9.9.">
+            <span class="pp-name">Test bench</span>
+            <span class="pp-addr">198.51.100.42</span>
+          </button>
+          <button class="pp-item" type="button" aria-pressed="false" data-mode="static" data-name="Camera network" data-note="Camera network: 203.0.113.40, mask 255.255.255.0, gateway 203.0.113.1, no DNS.">
+            <span class="pp-name">Camera network</span>
+            <span class="pp-addr">203.0.113.40</span>
+          </button>
+          <button class="pp-item" type="button" aria-pressed="false" data-mode="dhcp" data-name="Automatic (DHCP)" data-note="Automatic (DHCP): Windows obtains the address, mask, gateway and DNS from the network.">
+            <span class="pp-name">Automatic (DHCP)</span>
+            <span class="pp-addr">DHCP</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works: drag through the stages -->
+    <section class="steps" id="how" aria-labelledby="how-title">
+      <h2 id="how-title" class="sr-only">How it works</h2>
+
+      <div class="steps-clause" data-reveal>
+        <div class="clause-wrap">
+          <h3 class="clause is-active">First, save<br>a profile</h3>
+          <h3 class="clause">Next, pick<br>the card</h3>
+          <h3 class="clause">Then click<br>the tray</h3>
+          <h3 class="clause">Finally, switch<br>to DHCP</h3>
+        </div>
+      </div>
+
+      <div class="steps-stage" data-reveal style="--d:80ms">
+        <div class="stage-stack">
+          <figure class="stage-shot is-active">
+            <img src="assets/screenshots/new-profile.png" width="534" height="779" loading="lazy" alt="New profile window with the example name Office printer and IP address 192.0.2.60">
+          </figure>
+          <figure class="stage-shot">
+            <img src="assets/screenshots/main-window.png" width="534" height="779" loading="lazy" alt="Main window with the Office desk profile loaded: IP 192.0.2.20, mask 255.255.255.0, gateway 192.0.2.1 and DNS 1.1.1.1">
+          </figure>
+          <figure class="stage-shot">
+            <img src="assets/screenshots/tray-menu.png" width="600" height="532" loading="lazy" alt="IP Switcher tray menu open above the Windows taskbar, listing Office desk, Test bench, Camera network and Automatic (DHCP)">
+          </figure>
+          <figure class="stage-shot">
+            <img src="assets/screenshots/main-window-dark.png" width="534" height="779" loading="lazy" alt="Dark theme window with the Automatic (DHCP) profile selected">
+          </figure>
+        </div>
+      </div>
+
+      <div class="steps-control" data-reveal>
+        <div class="range-wrap">
+          <div class="range-rail" aria-hidden="true"><span class="range-fill"></span></div>
+          <input class="range" id="stage-range" type="range" min="0" max="3" step="1" value="0" aria-label="How it works stage">
+        </div>
+      </div>
+
+      <ol class="stage-labels" data-reveal style="--d:80ms">
+        <li class="is-current">Save a profile</li>
+        <li>Pick a network card</li>
+        <li>Switch from the tray</li>
+        <li>Use DHCP</li>
+      </ol>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq-head" data-reveal>
+        <h2 id="faq-title">IP Switcher FAQ</h2>
+        <p>Short answers about installing, profiles, updates and code signing. More detail is in the <a href="https://github.com/Th3MadKing/ip-switcher#readme">README on GitHub</a>.</p>
+      </div>
+
+      <div class="faq-list" data-stagger>
+        <details class="faq-item" name="faq" open data-reveal>
+          <summary>
+            <span>What does IP Switcher do?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <p class="faq-answer">It saves IPv4 settings as named profiles and applies one to a Windows network card in a click from the system tray. A profile holds the IP address, subnet mask, optional gateway and DNS, or selects DHCP.</p>
+        </details>
+
+        <details class="faq-item" name="faq" data-reveal>
+          <summary>
+            <span>Which Windows versions are supported?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <p class="faq-answer">Windows 10 and Windows 11. It uses the .NET Framework 4.8 that ships with Windows, so there is no runtime or SDK to install.</p>
+        </details>
+
+        <details class="faq-item" name="faq" data-reveal>
+          <summary>
+            <span>Does it start with Windows?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <p class="faq-answer">Yes. The installer registers a scheduled task named IP Switcher that starts the app elevated at logon, including on battery, so there is no UAC prompt at sign-in or when you open the app.</p>
+        </details>
+
+        <details class="faq-item" name="faq" data-reveal>
+          <summary>
+            <span>Where are my profiles stored?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <p class="faq-answer">In %APPDATA%\IPSwitcher\profiles.json for the current user. The app sends nothing over the network, and profiles are kept when you uninstall. Delete that folder to remove them.</p>
+        </details>
+
+        <details class="faq-item" name="faq" data-reveal>
+          <summary>
+            <span>Can the gateway and DNS be empty?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <p class="faq-answer">Yes. A static profile needs only an IP address and subnet mask. An empty gateway or DNS field means none. Tick Obtain an IP address automatically to make a DHCP profile.</p>
+        </details>
+
+        <details class="faq-item" name="faq" data-reveal>
+          <summary>
+            <span>Is IP Switcher free?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <p class="faq-answer">Yes. The installer and the full source code are free, dual-licensed under MIT and Apache-2.0. There is no account, no telemetry and no paid edition.</p>
+        </details>
+
+        <details class="faq-item" name="faq" data-reveal>
+          <summary>
+            <span>Is the installer code-signed?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <p class="faq-answer">Release builds are signed through SignPath Foundation, so UAC shows SignPath Foundation as the publisher. Version 1.0.0 was published before signing was set up and is unsigned; the next release is signed.</p>
+        </details>
+
+        <details class="faq-item" name="faq" data-reveal>
+          <summary>
+            <span>Why does SmartScreen or antivirus warn about the installer?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <p class="faq-answer">Unsigned .NET installers that create an elevated startup task often trigger generic warnings. SmartScreen may warn until the signing certificate builds reputation. You can compare the SHA-256 on the releases page or build the installer yourself with build-setup.ps1.</p>
+        </details>
+
+        <details class="faq-item" name="faq" data-reveal>
+          <summary>
+            <span>How do I uninstall IP Switcher?</span>
+            <span class="faq-sign" aria-hidden="true"></span>
+          </summary>
+          <p class="faq-answer">Open Windows Settings, then Apps, then Installed apps, select IP Switcher and choose Uninstall. Or run the installer with /uninstall. Your profiles in %APPDATA%\IPSwitcher are kept.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Closing call to action -->
+    <section class="cta" aria-labelledby="cta-title">
+      <div class="cta-copy">
+        <h2 id="cta-title" data-reveal>Switch in<br>one click</h2>
+        <p data-reveal style="--d:80ms">Download the installer, approve the administrator prompt once, then click Install. The app, the Start menu shortcut and the startup task are set up for you.</p>
+        <div class="cta-actions" data-reveal style="--d:160ms">
+          <a class="btn btn-light" href="https://github.com/Th3MadKing/ip-switcher/releases/latest/download/IPSwitcher-Setup.exe">Download installer</a>
+          <span class="cta-meta">Version 1.0.0 for Windows 10 and 11. Zip, checksums and source are on the <a href="https://github.com/Th3MadKing/ip-switcher/releases/latest">releases page</a>.</span>
+        </div>
+      </div>
+      <figure class="cta-figure" data-reveal style="--d:120ms">
+        <img src="assets/screenshots/main-window.png" width="534" height="779" loading="lazy" alt="Main IP Switcher window with the Office desk profile selected and its IPv4 settings ready to apply">
+      </figure>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <h2 class="sr-only">IP Switcher links</h2>
+
+    <div class="footer-mark" aria-hidden="true">
+      <span class="fm-ip" style="--h:.68">I</span>
+      <span class="fm-ip" style="--h:.92">P</span>
+      <span class="fm-rest" style="--h:.74">S</span>
+      <span class="fm-rest" style="--h:1">W</span>
+      <span class="fm-rest" style="--h:.66">I</span>
+      <span class="fm-rest" style="--h:.86">T</span>
+      <span class="fm-rest" style="--h:.72">C</span>
+      <span class="fm-rest" style="--h:.96">H</span>
+      <span class="fm-rest" style="--h:.78">E</span>
+      <span class="fm-rest" style="--h:.9">R</span>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#demo">Try the switcher</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Download</h3>
+        <ul>
+          <li><a href="https://github.com/Th3MadKing/ip-switcher/releases/latest/download/IPSwitcher-Setup.exe">Installer for Windows</a></li>
+          <li><a href="https://github.com/Th3MadKing/ip-switcher/releases/latest">Latest release</a></li>
+          <li><a href="https://github.com/Th3MadKing/ip-switcher/releases">All releases</a></li>
+          <li><a href="https://github.com/Th3MadKing/ip-switcher/blob/main/INSTALL.txt">Install notes</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Project</h3>
+        <ul>
+          <li><a href="https://github.com/Th3MadKing/ip-switcher">Source on GitHub</a></li>
+          <li><a href="https://github.com/Th3MadKing/ip-switcher#readme">README</a></li>
+          <li><a href="https://github.com/Th3MadKing/ip-switcher#build-from-source">Build from source</a></li>
+          <li><a href="https://github.com/Th3MadKing/ip-switcher#code-signing-policy">Code signing policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>License</h3>
+        <ul>
+          <li><a href="https://github.com/Th3MadKing/ip-switcher/blob/main/LICENSE-MIT">MIT license</a></li>
+          <li><a href="https://github.com/Th3MadKing/ip-switcher/blob/main/LICENSE-APACHE">Apache 2.0 license</a></li>
+          <li><a href="https://signpath.org">SignPath Foundation</a></li>
+          <li><a href="https://about.signpath.io">SignPath.io</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h3>Contact</h3>
+        <p><a href="https://github.com/Th3MadKing/ip-switcher">github.com/Th3MadKing/ip-switcher</a></p>
+        <p><a href="https://github.com/Th3MadKing/ip-switcher/issues">Report a bug or ask a question</a></p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>Copyright 2026 IP Switcher contributors. Free and open source.</p>
+      <a class="btn btn-primary btn-small" href="https://github.com/Th3MadKing/ip-switcher/releases/latest/download/IPSwitcher-Setup.exe">Download installer</a>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>

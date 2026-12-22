@@ -8,6 +8,8 @@
 
 <p align="center">The main goal of IP Switcher is to make changing the IP address of a Windows network card simple: save your addresses as profiles and switch between them in one click from the tray.</p>
 
+<p align="center"><a href="https://th3madking.github.io/ip-switcher/"><strong>Website</strong></a> - screenshots, an interactive profile switcher and the FAQ</p>
+
 <p align="center">
   <a href="https://github.com/Th3MadKing/ip-switcher/releases/latest/download/IPSwitcher-Setup.exe"><img src="https://img.shields.io/badge/Download_IPSwitcher--Setup.exe-v1.0.0-0F6CBD?style=for-the-badge&logo=dotnet&logoColor=white" alt="Download IPSwitcher-Setup.exe v1.0.0"></a>
   <a href="https://github.com/Th3MadKing/ip-switcher/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-2EA44F?style=for-the-badge&logo=github&logoColor=white" alt="Release v1.0.0"></a>
@@ -18,7 +20,8 @@
 
 ## Features
 
-- Profiles in the tray menu: click the tray icon, click a profile, done.
+- Profiles in the tray menu: click the tray icon, click a static IP or DHCP
+  profile, done.
 - Window with four-box IP entry (no typing dots), subnet mask, gateway and DNS
   (gateway and DNS are optional).
 - DHCP profile ("Obtain an IP address automatically").
@@ -48,9 +51,9 @@ installer - it embeds the app and sets up everything by itself; no other file
 is needed. Approve the administrator prompt once, then click **Install**.
 
 A zip (`IPSwitcher-1.0.0.zip`: IPSwitcher-Setup.exe + README.txt) and the
-release notes are on the [releases page](../../releases/latest). Do not use
-GitHub's "Source code" archives: they contain only the source, not the
-installer.
+release notes are on the [releases page](https://github.com/Th3MadKing/ip-switcher/releases/latest).
+Do not use GitHub's "Source code" archives: they contain only the source, not
+the installer.
 
 The installer copies the app to `C:\Program Files\IP Switcher`, adds a Start
 menu shortcut, registers an uninstall entry in Windows Settings and creates a
@@ -164,6 +167,44 @@ configuration is `.signpath/artifact-configuration.xml`.
 | `INSTALL.txt` | Readme included in the release zip |
 | `assets/` | App icon PNGs (16-256 px) for the README, rendered by `make-icon.ps1` |
 | `assets/screenshots/` | README screenshots (example data) |
+| `docs/` | GitHub Pages website: [th3madking.github.io/ip-switcher](https://th3madking.github.io/ip-switcher/) |
+
+## FAQ
+
+**How do I change the IPv4 address of my network card in Windows?**
+Save the address as a profile (IP address, subnet mask, optional gateway and
+DNS), and optionally a DHCP profile for automatic addressing. Then click the
+IP Switcher tray icon and pick the profile: the selected network card is
+updated in one click, without opening Network Connections or adapter
+properties each time.
+
+**Which Windows versions are supported?**
+Windows 10 and Windows 11. IP Switcher uses the .NET Framework 4.8 that ships
+with Windows, so there is no runtime or SDK to install.
+
+**Does IP Switcher ask for administrator rights every time?**
+No. The installer needs administrator rights once. It registers a scheduled
+task named `IP Switcher` that starts the app elevated at logon, including on
+battery, so there is no UAC prompt at sign-in or when you open the app.
+
+**Can a profile have no gateway or DNS?**
+Yes. A static profile needs only an IP address and a subnet mask; an empty
+gateway or DNS field means none. Tick **Obtain an IP address automatically**
+to make a DHCP profile.
+
+**Where are my profiles stored?**
+In `%APPDATA%\IPSwitcher\profiles.json` for the current user. The app sends
+nothing over the network, and profiles are kept when you uninstall.
+
+**Is IP Switcher free?**
+Yes. The installer and the source code are free and dual-licensed under MIT
+and Apache-2.0. There is no account, no telemetry and no paid edition.
+
+**Is the installer code-signed?**
+Free code signing is provided by SignPath.io with a certificate from SignPath
+Foundation; see [Windows SmartScreen and code signing](#windows-smartscreen-and-code-signing).
+`v1.0.0` was published before signing was set up and is unsigned; the next
+release is signed.
 
 ## License
 
